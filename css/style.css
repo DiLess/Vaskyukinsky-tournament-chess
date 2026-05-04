@@ -13,6 +13,10 @@
     --blue-color: #3057A2;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Golos Text', sans-serif;
     color: var(--txt-color);
@@ -89,7 +93,7 @@ button {
     margin-top: 40px;
 }
 
-.btn-group button {
+.btn-group :is(button, a) {
     border-radius: 66px;
     padding: 20px;
     width: 263px;
@@ -98,6 +102,10 @@ button {
     justify-content: center;
     font-size: 16px;
     font-weight: bold;
+    cursor: pointer;
+    line-height: 130%;
+    text-decoration: unset;
+    text-align: center;
 }
 
 #supportBtn {
@@ -109,6 +117,8 @@ button {
 #detailsBtn {
     background: transparent;
     padding: 20px 70px;
+    color: var(--txt-color);
+    border: 2px solid var(--support-color);
 }
 
 .main-wrpr {
@@ -200,7 +210,7 @@ button {
     animation-play-state: paused;
 }
 
-.lectures {
+#lectures {
     padding-top: 80px;
     padding-bottom: 80px;
     display: flex;
@@ -351,6 +361,12 @@ button {
     font-weight: bold;
 }
 
+.slider-controls.turnir {
+    position: absolute;
+    top: 36px;
+    right: 72px;
+}
+
 .airplane-wrpr {
     width: 40%;
     flex-shrink: 0;
@@ -414,6 +430,11 @@ button {
 
 .turnir {
     position: relative;
+}
+
+#slider1 {
+    display: flex;
+    flex-direction: column;
 }
 
 .turnit-slider {
@@ -620,7 +641,7 @@ footer p {
         text-align: left;
     }
 
-    .btn-group button {
+    .btn-group :is(button, a) {
         width: 100%;
     }
 
@@ -668,7 +689,7 @@ footer p {
         font-size: 18px;
     }
 
-    .lectures {
+    #lectures {
         gap: 21px;
     }
 
@@ -733,6 +754,15 @@ footer p {
         padding: unset;
     }
 
+    #slider1 {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    .slider-controls.turnir {
+        margin-top: 40px;
+    }
+
     .slider-dots {
         display: flex;
         gap: 8px;
@@ -769,6 +799,9 @@ footer p {
         justify-content: center;
         align-items: center;
         gap: 16.5px;
+        position: relative;
+        top: unset;
+        right: unset;
     }
 
     .turnir .slider-controls.mobiletext {
